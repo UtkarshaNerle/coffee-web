@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - The Daily Grind</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f5f2; /* Off-White/Creamy background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #4e342e; /* Darker Coffee Brown */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        main {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        h2 {
+            color: #6d4c41; /* Warm Brown */
+            font-family: 'Arial', sans-serif;
+            border-left: 5px solid #bcaaa4; /* Light Accent Bar */
+            padding-left: 10px;
+            margin-top: 0;
+        }
+
+        /* Photo Gallery Styling */
+        .photo-gallery {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .photo-gallery img {
+            width: 30%; /* Three images across */
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Vision & Mission Styling */
+        .vm-section {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .vm-card {
+            flex: 1;
+            padding: 20px;
+            border: 1px dashed #bcaaa4;
+            border-radius: 8px;
+            background-color: #fffaf0; /* Lightest creamy background */
+        }
+
+        .vm-card h3 {
+            color: #4e342e;
+            margin-top: 0;
+        }
+
+        /* Team Section Styling */
+        .team-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .team-member {
+            width: 40%;
+            max-width: 250px;
+        }
+
+        .team-member img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%; /* Circle photos */
+            object-fit: cover;
+            border: 4px solid #6d4c41;
+            margin-bottom: 10px;
+        }
+
+        .team-member h4 {
+            margin: 5px 0 0 0;
+            color: #4e342e;
+        }
+
+        .team-member p {
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Our Story</h1>
+        <p>More than just coffee, we're a community.</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>The Heart of The Daily Grind</h2>
+            <p>
+                The Daily Grind wasn't born in a boardroom; it was born in a small, cozy kitchen in 2018. Our founder, Elara, was tired of the cold, rushed coffee shop experience. She believed that the best moments happen over a perfectly brewed cup—moments of quiet reflection, lively conversation, and shared laughter.
+            </p>
+            <p>
+                Starting with a borrowed espresso machine and a deep passion for sourcing ethically grown beans, she opened our doors with one simple promise: **to treat every guest like family.** Today, we've grown, but that simple promise remains our guiding principle. We invite you to slow down, savor the aroma, and make our space yours.
+            </p>
+
+            <div class="photo-gallery">
+                <img src="images/cafe_interior.jpg" alt="Cozy interior of the coffee shop with wooden tables." title="Our Cozy Interior">
+                <img src="images/barista_smiling.jpg" alt="A smiling barista handing over a cup of coffee." title="Happy Barista at Work">
+                <img src="images/coffee-cup-beans.webp" alt="Close-up of freshly roasted coffee beans." title="Our Specialty Beans">
+            </div>
+        </section>
+
+        <section>
+            <h2>Our Purpose</h2>
+            <div class="vm-section">
+                <div class="vm-card">
+                    <h3>Vision</h3>
+                    <p>To be the most beloved and environmentally conscious neighborhood café, recognized for our commitment to quality, community, and sustainable practices.</p>
+                </div>
+                <div class="vm-card">
+                    <h3>Mission</h3>
+                    <p>To consistently serve exceptional coffee and delicious treats in a warm, welcoming environment that encourages genuine connection and creativity among our patrons.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Meet Our Key Brewers</h2>
+            <div class="team-container">
+                
+                <div class="team-member">
+                    <img src="images/team_elara.jpg" alt="Photo of Elara, the Founder">
+                    <h4>Elara Vance (Founder)</h4>
+                    <p>The visionary behind The Daily Grind. Her journey started with a single bean and a dream for a better coffee experience.</p>
+                </div>
+
+                <div class="team-member">
+                    <img src="images/team_marcus.jpg" alt="Photo of Marcus, the Head Barista">
+                    <h4>Marcus Chen (Head Barista)</h4>
+                    <p>Marcus is our latte art master and coffee educator. He ensures every single cup meets our high standard of perfection.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

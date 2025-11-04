@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery - The Daily Grind</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6e0db; /* Light, calming background */
+            color: #333;
+        }
+
+        header {
+            background-color: #6d4c41; /* Coffee Brown */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        /* 1. Gallery Grid Layout (Responsive) */
+        .photo-grid {
+            display: grid;
+            /* Auto-fit creates as many columns as fit, between 250px and 1fr */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px; /* Fixed height for uniformity */
+            object-fit: cover; /* Ensures images cover the area without distortion */
+            border-radius: 8px;
+            cursor: pointer; /* Indicates the image is clickable */
+            transition: transform 0.3s;
+            display: block;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        /* 2. Lightbox (Modal/Zoom) Styling */
+        .lightbox {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9); /* Semi-transparent black overlay */
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh; /* Viewport height */
+            object-fit: contain;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Our Visual Gallery</h1>
+        <p>A peek inside our cozy space and a closer look at our handcrafted delights.</p>
+    </header>
+
+    <main>
+        <div class="photo-grid">
+            
+            <div class="gallery-item"><img src="images/gallery_latte_art.jpg" alt="Close-up of beautiful latte art" data-full-src="images/gallery_latte_art_full.jpg"></div>
+            <div class="gallery-item"><img src="images/gallery_seating.jpg" alt="Comfortable seating area in the cafe" data-full-src="images/gallery_seating_full.jpg"></div>
+            <div class="gallery-item"><img src="images/gallery_pastries.jpg" alt="Display case full of fresh pastries" data-full-src="images/gallery_pastries_full.jpg"></div>
+            <div class="gallery-item"><img src="images/gallery_barista.jpg" alt="Barista preparing a pour-over coffee" data-full-src="images/gallery_barista_full.jpg"></div>
+            <div class="gallery-item"><img src="images/gallery_muffin.jpg" alt="Chocolate chip muffin with coffee" data-full-src="images/gallery_muffin_full.jpg"></div>
+            <div class="gallery-item"><img src="images/gallery_exterior.jpg" alt="Exterior view of the cafe building" data-full-src="images/gallery_exterior_full.jpg"></div>
+
+        </div>
+    </main>
+
+    <div id="myLightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img class="lightbox-content" id="imgZoom">
+    </div>
+
+    <script>
+        // Get the modal, the image, and the close button
+        var lightbox = document.getElementById("myLightbox");
+        var lightboxImage = document.getElementById("imgZoom");
+        var galleryItems = document.querySelectorAll(".gallery-item img");
+        var closeButton = document.querySelector(".close");
+
+        // Function to open the lightbox
+        galleryItems.forEach(item => {
+            item.onclick = function() {
+                lightbox.style.display = "block";
+                // Use the data-full-src attribute for the high-res image source
+                lightboxImage.src = this.getAttribute('data-full-src');
+            }
+        });
+
+        // Function to close the lightbox (when clicking the 'x')
+        closeButton.onclick = function() {
+            lightbox.style.display = "none";
+        }
+
+        // Function to close the lightbox (when clicking outside the image)
+        lightbox.onclick = function(event) {
+            // Check if the click was directly on the lightbox background, not the image or close button
+            if (event.target === lightbox) {
+                lightbox.style.display = "none";
+            }
+        }
+    </script>
+    </body>
+</html>
